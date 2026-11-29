@@ -4,7 +4,17 @@
 
 ## Uppdrag och arkitektur
 
-Ordjakten är ett lekfullt svenskt ordspel för barn, för närvarande en **statisk GitHub Pages-app** som fungerar utan konto eller backend. Spelet ska vara begripligt, tryggt, tillgängligt och locka till läsning och förståelse snarare än snabb gissning. En återanvändbar, **bankneutral** Learning Engine finns i `learning-engine/`, medan spelvärldar, kartor, gränssnitt och sessioner tillhör Ordjakten.
+Ordjakten är ett lekfullt svenskt ordspel för barn, för närvarande en
+**statisk GitHub Pages-app** som fungerar utan konto eller backend. Spelet ska
+vara begripligt, tryggt, tillgängligt och locka till läsning och förståelse
+snarare än snabb gissning. Ordjaktens befintliga `learning-engine/` och
+webbläsarspegel behålls som **versionsbunden kompatibilitetskod för det
+publika legacy-spelet**. En separat, publicerad GitHub-källkod för den nya
+bankneutrala motorn finns i
+[Hugloss/learning-engine](https://github.com/Hugloss/learning-engine).
+Nya fristående motorkontrakt ägs där, inte av två konkurrerande källor i
+Ordjakten; ändringar som även påverkar den befintliga Pages-utgåvan kräver
+uttrycklig kompatibilitetsgranskning och tester.
 
 Den [kanoniska målarkitekturen](docs/ARCHITECTURE.md) skiljer mellan **kunskapsbank**, **bedömning**, **spelform**, **presentation**, **rekommendation** och **lagring**. Den beskriver också sådant som ännu inte är implementerat. Skapa inte en andra arkitekturbeskrivning som konkurrerar med den.
 
@@ -12,7 +22,8 @@ Den [kanoniska målarkitekturen](docs/ARCHITECTURE.md) skiljer mellan **kunskaps
 | --- | --- | --- |
 | `public/`, `public/js/`, `public/assets/` | Spel, SVG-världar, kartor, interaktion, uppläsning och webbläsargränssnitt | Hemlig serverdata, privata poängalgoritmer, annan ämnesbanks facit |
 | Befintligt svenskt innehåll (`content/` och nuvarande redigerbara källor enligt `docs/CONTENT.md`) | Svenska ord, uttryck, skrivna vardagssituationer och deras kontrollerade facit | Generisk session/assessment-engine eller publiceringspolicy |
-| `learning-engine/` | Bankneutral fråga/instans-ID, bedömningskontrakt, evidens, port för rekommendation, skyddad utlämningsgräns | Svenska frågor, medicinska facit, icke-kvalificerade privata mastery-trösklar |
+| `learning-engine/` (befintlig legacykod) | Ordjaktens versionsbundna inbyggda motor och dess aktuella kompatibilitetstester | Nya fristående motorkontrakt, separat paketversionering och privata facit |
+| [fristående Learning Engine](https://github.com/Hugloss/learning-engine) | Portabla, bankneutrala frågor/bedömning/evidens och skyddad utlämningsport | Ordjaktens svenska författarfrågor, spelvärldar eller privata policies |
 | `scripts/`, `tests/` | Synkning/validering, enkel lokal server, verifiering av kontrakt och riktiga användarflöden | Ändra facit under test eller automatiskt skapa en ny privat databas |
 | `docs/` | Pedagogik, produktsäkerhet, utvecklingsplan och *en* kanonisk målarkitektur | Falska påståenden om redan driftsatt backend eller bevisad inlärning |
 | Framtida separat skyddad backend/bank | Autentisering, sekretess, privat facit, transaktionsskydd, kvoter, ämnespolicy | Skickas inte som JavaScript/data till den publika klienten |
@@ -33,7 +44,14 @@ Den [kanoniska målarkitekturen](docs/ARCHITECTURE.md) skiljer mellan **kunskaps
 - Nuvarande resultat- och repetitionshistorik lagras **lokalt i webbläsaren**, utan konto. Inför inte serverinsamling, analys-ID, spårning eller hemliga profilfält utan ett uttryckligt beslut och egen säkerhetsgranskning.
 - Bedömningens utfall och bedömningsnivå är **olika begrepp**. Ett avbrutet, ogiltigt, ogradat eller granskningskrävande försök får inte omvandlas till fel eller nivå 0.
 - Versionera bank, frågereferens, policy, bedömare, eventuell rubric och försöksinstans. Förbjud dubbelt registrerade försök; behåll hjälpstatus separat från självständiga resultat.
-- `learning-engine/src/assessment-v1.js` är den kanoniska redigerbara bedömningskärnan. Eventuella genererade webbläsarspeglar är **härledda**, inte ännu en fristående källa; verifiera med `npm run check:learning-engine`.
+- Ordjaktens **nuvarande legacy-bygge** använder
+  `learning-engine/src/assessment-v1.js` och en härledd webbläsarspegel;
+  kontrollera befintlig spegel med `npm run check:learning-engine`.
+  För **ny fristående motorutveckling** är
+  [Hugloss/learning-engine](https://github.com/Hugloss/learning-engine)
+  rätt ägare. Ändra inte två redigerbara motorversioner oberoende; ett
+  kompatibilitetsuppdaterat legacy-bygge kräver en egen versionsgranskad
+  adapter/synkning.
 - En saknad eller otillräckligt testad mastery-kalibrering är **unknown/insufficient**, inte `proficient` och inte ett IQ-/betygspåstående. LLM-baserade bedömare är framtida separata kvalificerade plugin-idéer, inte befintlig säker rättning.
 - Håll skolans ämnesbanker separata. Kunskap om matematik och kemi får inte föras in som svenska ordfrågor bara för att ett spel kan presentera båda.
 
