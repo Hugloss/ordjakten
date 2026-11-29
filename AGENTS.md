@@ -80,3 +80,8 @@ GitHub Pages publicerar `public/` från `main` när de etablerade kontrollerna p
 - Har jag bevarat barns integritet, ingen spårning och inget privat innehåll i ett publikt repo?
 - Är de körda testerna och eventuell manuell barnprovning korrekt redovisade, utan obefogade inlärningspåståenden?
 - Är alla publika länkar, licenser och GitHub Pages-effekter avsiktliga? Har jag undvikit onödiga Actions-minuter?
+
+
+## Dokumentations-PR och CI-budget
+
+En **ren dokumentationsändring** (enbart Markdown utan byggd kod, testschema, frågor eller facit) ska kontrolleras med lokal länk- och innehållsgranskning. Det är tillåtet att ange `[skip ci]` i commitmeddelandet när hela ändringen säkert är begränsad till dokumentation och inga nödvändiga publicerings-/säkerhetskontroller påverkas. Gör **aldrig** detta för frågebanksdata, spelkod, bedömningskontrakt, byggskript, tester eller GitHub Pages-arbetsflöden. En överhoppad körning är inte ett godkänt test.
