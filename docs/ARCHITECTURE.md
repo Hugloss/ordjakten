@@ -18,10 +18,19 @@ eller historik går inte att återkalla retroaktivt.
 
 ## Portabel Learning Engine och skyddade frågebanker
 
-Den bankneutrala bedömningskärnan finns som en **fristående paketkatalog** i
-[`learning-engine/`](../learning-engine/README.md), utan beroende på Ordjaktens
-frågedata. Dess `assessment-v1.js` är den enda redigerbara källan; en validerad
-byggspegel används i spelets webbläsarkod. Paketet har även en **ren
+Ordjaktens befintliga statiska Pages-utgåva behåller sin
+**versionsbundna** bankneutrala motor i
+[`learning-engine/`](../learning-engine/README.md), utan beroende på
+Ordjaktens frågedata. I **den nuvarande legacy-utgåvan** är
+`assessment-v1.js` den redigerbara källan till spelets validerade
+webbläsarspegel. Den fristående, publikt läsbara motorn
+[Hugloss/learning-engine](https://github.com/Hugloss/learning-engine)
+**har nu skapats**, med egna versionssatta paketkontrakt. Nya generella
+motorfunktioner hör hemma i det fristående projektet, medan denna kopia
+behålls för Ordjaktens befintliga kompatibilitet tills migrationen är
+kvalificerad. Synkronisering av semantik kräver explicit versions- och
+regressionstestning; skapa inte två nya oberoende redigerbara källor.
+Det lokala paketet har även en **ren
 rekommendationsport** som sammanställer evidens per kunskapsmål och validerar
 att privata beslut om `practice_similar`, `practice_prerequisite`,
 `spaced_review`, `continue` och `increase_difficulty` är versions- och
@@ -32,8 +41,13 @@ till en statisk klient. Frågor/facit och policyer som ska förbli hemliga måst
 ägas av en separat backend, som autentiserar och begränsar frågeutlämning,
 verifierar försök och håller privata algoritmer och tokens utanför webbläsaren.
 Ordjaktens befintliga publika frågebank kan inte göras hemlig i efterhand.
-En separat publikt licensierad motor-repo samt privata policy-/bank-repos
-är målbilden, **inte något som ännu har skapats**.
+En separat **publikt läsbar** bankneutral motorkällkod finns nu på
+[Hugloss/learning-engine](https://github.com/Hugloss/learning-engine), men
+paketet är fortfarande markerat `UNLICENSED` och inte fritt publicerat
+för distribution. Skyddade banker, privat policy och autentiserad drift är
+skilda ansvar, inte något som Ordjaktens statiska klient levererar.
+Motorns existens innebär alltså **inte** att en privat backend är driftsatt
+eller att tidigare publika frågor har blivit hemliga.
 
 ## Learning Engine v1 – stringnivåer, evidens och granskningsbar bedömning
 
